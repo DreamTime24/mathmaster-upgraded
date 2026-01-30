@@ -1,0 +1,18 @@
+@keyframes mm-float {
+  0% { transform: translate3d(0, 0, 0); opacity: 0.4; }
+  50% { transform: translate3d(14px, -22px, 0); opacity: 0.9; }
+  100% { transform: translate3d(-10px, 12px, 0); opacity: 0.3; }
+}
+
+@keyframes mm-correct-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(76, 209, 149, 0.6); }
+  100% { transform: scale(1.03); box-shadow: 0 0 0 16px rgba(76, 209, 149, 0); }
+}
+
+@keyframes mm-wrong-shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
+}

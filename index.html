@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathMaster - Adaptive Math Game</title>
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+</head>
+<body>
+  <div class="mm-app">
+    <!-- NAVBAR -->
+    <header class="mm-navbar">
+      <div class="mm-navbar-left">
+        <div class="mm-logo">MathMaster</div>
+        <nav class="mm-nav-links">
+          <button class="mm-nav-link" data-nav="home" data-i18n="nav_home">Home</button>
+          <button class="mm-nav-link" data-nav="play" data-i18n="nav_play">Play</button>
+          <button class="mm-nav-link" data-nav="leaderboard" data-i18n="nav_leaderboard">Leaderboard</button>
+          <button class="mm-nav-link" data-nav="profile" data-i18n="nav_profile">Profile</button>
+        </nav>
+      </div>
+      <div class="mm-navbar-right">
+        <div class="mm-control-pill" id="langToggle">
+          <span class="mm-control-label">EN</span>
+        </div>
+        <div class="mm-control-pill" id="themeToggle" title="Switch theme">
+          <span class="mm-control-icon">🎨</span>
+        </div>
+        <div class="mm-control-pill" id="soundToggle" title="Sound on/off">
+          <span class="mm-control-icon">🔊</span>
+        </div>
+        <button class="mm-btn mm-btn-ghost" data-i18n="btn_login">Log In</button>
+        <button class="mm-btn mm-btn-primary" data-i18n="btn_signup">Sign Up</button>
+      </div>
+    </header>
+
+    <!-- BACKGROUND FLOATING NUMBERS -->
+    <div class="mm-floating-layer" aria-hidden="true">
+      <div class="mm-float mm-f1">3</div>
+      <div class="mm-float mm-f2">+</div>
+      <div class="mm-float mm-f3">9</div>
+      <div class="mm-float mm-f4">÷</div>
+      <div class="mm-float mm-f5">7</div>
+      <div class="mm-float mm-f6">×</div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="mm-main">
+      <!-- HOME SECTION -->
+      <section id="view-home" class="mm-view mm-view-active">
+        <div class="mm-hero">
+          <div class="mm-hero-copy">
+            <h1 class="mm-hero-title">
+              <span data-i18n="hero_master">Master</span><br />
+              <span data-i18n="hero_math">Mathematics</span>
+            </h1>
+            <p class="mm-hero-sub" data-i18n="hero_sub">
+              Challenge your brain with timed math problems. Compete with players worldwide and climb the leaderboard!
+            </p>
+            <div class="mm-hero-cta">
+              <button id="playNowBtn" class="mm-btn mm-btn-primary mm-btn-lg" data-i18n="btn_play_now">
+                Play Now
+              </button>
+              <button id="howToBtn" class="mm-btn mm-btn-outline mm-btn-lg" data-i18n="btn_how_to">
+                How to Play
+              </button>
+            </div>
+            <div class="mm-hero-tags">
+              <span class="mm-tag" data-i18n="tag_kid_friendly">Kid & Teen Friendly</span>
+              <span class="mm-tag" data-i18n="tag_multi_lang">Multi‑Language</span>
+              <span class="mm-tag" data-i18n="tag_adaptive">Adaptive Difficulty</span>
+            </div>
+          </div>
+          <div class="mm-hero-stats-card">
+            <div class="mm-stat">
+              <div class="mm-stat-icon">👥</div>
+              <div class="mm-stat-value">10,000+</div>
+              <div class="mm-stat-label" data-i18n="stat_players">Players</div>
+            </div>
+            <div class="mm-stat">
+              <div class="mm-stat-icon">❓</div>
+              <div class="mm-stat-value">500K+</div>
+              <div class="mm-stat-label" data-i18n="stat_questions">Questions Solved</div>
+            </div>
+            <div class="mm-stat">
+              <div class="mm-stat-icon">🌍</div>
+              <div class="mm-stat-value">50+</div>
+              <div class="mm-stat-label" data-i18n="stat_countries">Countries</div>
+            </div>
+          </div>
+        </div>
+
+        <section class="mm-why">
+          <h2 data-i18n="why_title">Why Choose MathMaster?</h2>
+          <div class="mm-why-grid">
+            <article class="mm-why-card">
+              <h3>🧠 <span data-i18n="why_brain_title">Brain Training</span></h3>
+              <p data-i18n="why_brain_desc">
+                Improve your mental math skills with adaptive difficulty levels.
+              </p>
+            </article>
+            <article class="mm-why-card">
+              <h3>🏆 <span data-i18n="why_global_title">Global Competition</span></h3>
+              <p data-i18n="why_global_desc">
+                Compete with players worldwide on our real‑time leaderboard.
+              </p>
+            </article>
+            <article class="mm-why-card">
+              <h3>📊 <span data-i18n="why_track_title">Track Progress</span></h3>
+              <p data-i18n="why_track_desc">
+                Monitor your improvement with detailed statistics and achievements.
+              </p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <!-- PLAY SECTION -->
+      <section id="view-play" class="mm-view">
+        <div class="mm-game-shell">
+          <!-- PLAYER HEADER -->
+          <header class="mm-game-header">
+            <div class="mm-player-chip">
+              <div class="mm-player-avatar" id="playerAvatar">G</div>
+              <div class="mm-player-meta">
+                <div class="mm-player-name" id="playerName">Guest</div>
+                <div class="mm-player-level" id="playerLevel">Level 1</div>
+              </div>
+            </div>
+            <div class="mm-game-metrics">
+              <div class="mm-metric">
+                <span class="mm-metric-label" data-i18n="metric_score">Score</span>
+                <span class="mm-metric-value" id="score">0</span>
+              </div>
+              <div class="mm-metric">
+                <span class="mm-metric-label" data-i18n="metric_time">Time</span>
+                <span class="mm-metric-value" id="timer">∞</span>
+              </div>
+              <div class="mm-metric">
+                <span class="mm-metric-label" data-i18n="metric_streak">Streak</span>
+                <span class="mm-metric-value" id="streak">0</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- GAME BODY -->
+          <div class="mm-game-body">
+            <div class="mm-game-topbar">
+              <span class="mm-difficulty-pill" id="difficultyTag">Easy</span>
+              <span class="mm-question-count" id="questionCount">Question 1/10</span>
+            </div>
+            <div class="mm-question-box">
+              <div id="question" class="mm-question-text">3 − 15 = ?</div>
+            </div>
+            <div id="options" class="mm-options-grid">
+              <!-- buttons dynamically injected -->
+            </div>
+          </div>
+
+          <!-- GAME CONTROLS -->
+          <footer class="mm-game-footer">
+            <div class="mm-game-actions">
+              <button id="pauseBtn" class="mm-btn mm-btn-ghost mm-btn-sm">
+                ⏸ <span data-i18n="btn_pause">Pause</span>
+              </button>
+              <button id="hintBtn" class="mm-btn mm-btn-outline mm-btn-sm">
+                💡 <span data-i18n="btn_hint">Hint</span> (<span id="hintLeft">3</span>)
+              </button>
+              <button id="skipBtn" class="mm-btn mm-btn-outline mm-btn-sm">
+                ⏭ <span data-i18n="btn_skip">Skip</span> (<span id="skipLeft">2</span>)
+              </button>
+            </div>
+            <div class="mm-game-progress">
+              <div class="mm-progress-bar">
+                <div class="mm-progress-fill" id="progressFill"></div>
+              </div>
+              <div class="mm-progress-meta">
+                <span data-i18n="label_progress">Progress</span>
+                <span id="progressLabel">1/10</span>
+              </div>
+            </div>
+            <div id="info" class="mm-game-info"></div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- PLACEHOLDER VIEWS -->
+      <section id="view-leaderboard" class="mm-view">
+        <div class="mm-placeholder">
+          <h2 data-i18n="lb_title">Leaderboard (Coming Soon)</h2>
+          <p data-i18n="lb_desc">Global rankings, friends, and weekly challenges.</p>
+        </div>
+      </section>
+
+      <section id="view-profile" class="mm-view">
+        <div class="mm-placeholder">
+          <h2 data-i18n="profile_title">Profile (Coming Soon)</h2>
+          <p data-i18n="profile_desc">Customize your avatar, name, and track long‑term stats.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mm-footer">
+      <div class="mm-footer-col">
+        <div class="mm-footer-brand">MathMaster</div>
+        <p data-i18n="footer_tagline">
+          Train your brain, compete with friends, and become a math master!
+        </p>
+      </div>
+      <div class="mm-footer-col">
+        <h4 data-i18n="footer_links">Quick Links</h4>
+        <ul>
+          <li><button class="mm-link" data-nav="home" data-i18n="nav_home">Home</button></li>
+          <li><button class="mm-link" data-nav="play" data-i18n="nav_play">Play Game</button></li>
+          <li><button class="mm-link" data-nav="leaderboard" data-i18n="nav_leaderboard">Leaderboard</button></li>
+          <li><button class="mm-link" data-nav="profile" data-i18n="nav_profile">Profile</button></li>
+        </ul>
+      </div>
+      <div class="mm-footer-col">
+        <h4 data-i18n="footer_contact">Contact</h4>
+        <p><a href="mailto:support@mathmaster.com" class="mm-link">support@mathmaster.com</a></p>
+        <p class="mm-social-row">
+          <span>Twitter</span> · <span>Facebook</span> · <span>Instagram</span>
+        </p>
+      </div>
+    </footer>
+
+    <div class="mm-footer-bottom">
+      © 2026 MathMaster. All rights reserved.
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="assets/js/lang.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/sound.js"></script>
+  <script src="assets/js/difficultyAI.js"></script>
+  <script src="assets/js/gameEngine.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
